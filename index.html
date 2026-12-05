@@ -1006,6 +1006,21 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background
       </div>
 
       <div class="proj-grid">
+        <button class="proj" type="button" data-cat="solo" data-open="stella">
+          <div class="proj-cover pj-hero pj-hero-clean" style="aspect-ratio:16/9;border-bottom:1px solid var(--line)">
+            <img data-img="stella_cover" alt="스텔라 루미네 컨셉 아트와 로고">
+            <span class="badge-2d" style="left:14px;top:14px;transform:none">3D</span>
+          </div>
+          <div class="proj-body">
+            <span class="stove-live">개발 진행 중</span>
+            <h4>스텔라 루미네</h4>
+            <p>세상에서 잊힌 마녀가 동료를 다시 모으는 파티 액션 RPG입니다. 직업 데이터, 파티 AI, 건물 파괴를 설계하고 있고 캐릭터 애니메이션을 시험 중입니다.</p>
+            <span class="proj-role">1인 개발 · PC · 2026.12 ~</span>
+            <div class="tagrow"><span>Unity 6</span><span>C#</span><span>Party AI</span><span>Destruction</span><span>Solo</span></div>
+            <div class="proj-facts"><span>기획·설계 단계</span><span>AI · Claude Code</span></div>
+            <span class="proj-open">자세히 보기 ▸</span>
+          </div>
+        </button>
         <button class="proj" type="button" data-cat="solo" data-open="reborn">
           <div class="proj-cover pj-hero pj-hero-clean" style="aspect-ratio:16/9;border-bottom:1px solid var(--line)">
             <img data-img="reborn_title" alt="환생했더니 무기였습니다 타이틀 아트, 초원 하늘에 떠 있는 장검과 정령, 슬라임과 해골 박쥐">
@@ -1303,6 +1318,9 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background
 
 <script>
 var GAME_IMG = {
+  stella_cover: "img/stella_cover.webp",
+  stella_key: "img/stella_key.webp",
+  stella_logo: "img/stella_logo.webp",
   maple_title: "img/maple_title.webp",
   maple_weapon: "img/maple_weapon.webp",
   maple_levelup: "img/maple_levelup.webp",
@@ -1379,6 +1397,19 @@ var GAME_IMG = {
 /* 프로젝트 상세 데이터. 기존 포트폴리오에 적힌 실제 작업 내용만 사용하고,
    실제 코드에 있는지 확인되지 않은 클래스 이름은 지어내지 않는다. */
 var PROJECTS = {
+  stella: {
+    title: 'STELLA\nLUMINE', name: "스텔라 루미네", sub: "1인 개발 · 파티 액션 RPG · 개발 진행 중 (2026.12 ~)",
+    keyArt: 'stella_cover', keyArtRatio: '16/9',
+    tagline: "대마녀가 죽은 날 세상이 아리엘을 잊었다. 파티 AI와 건물 파괴를 목표로 만드는 3D 액션 RPG (개발 진행 중)",
+    intro: "잊힌 마녀 아리엘이 동료를 다시 모으는 PC용 3D 파티 액션 RPG입니다. 현재는 기획과 캐릭터 애니메이션 시험 단계이며, 게임플레이 코드는 아직 작성 전입니다. 아래 시스템 항목은 구현 예정 설계입니다.",
+    spec: [["상태", "개발 진행 중 (기획 · 프로토타입 준비)"], ["엔진", "Unity 6 · C# · URP (예정)"], ["플랫폼", "PC (Windows)"], ["장르", "3D 파티 액션 RPG"], ["팀", "1인 개발"]],
+    sections: [
+      { id:"about", icon:'01', label:"게임 소개", html:"<p style=\"text-align:center\"><img data-img=\"stella_logo\" alt=\"STELLA LUMINE 로고\" style=\"max-width:520px;width:100%;height:auto\"></p><p style=\"text-align:center\"><img data-img=\"stella_key\" alt=\"스텔라 루미네 컨셉 아트, 언덕에서 성을 바라보는 네 명의 마녀\" style=\"width:100%;height:auto\"></p><p>장송의 프리렌 같은 파티 모험을 목표로, <b>날아다니며 마법을 쓰고 그 여파로 건물이 무너지는</b> 전투를 만듭니다.</p><p>캐릭터 3D 모델과 이름은 팀 프로젝트 위치 크로니클에서 가져왔습니다. 컨셉 아트와 로고는 생성형 AI로 만든 시안입니다.</p>" },
+      { id:"system", icon:'02', label:"구현 예정 시스템", html:"<div class=\"dtable-wrap\"><table class=\"dtable fit-t\"><thead><tr><th>시스템</th><th>설계 방향</th><th>상태</th></tr></thead><tbody><tr><td class=\"dname\">직업 데이터</td><td>직업을 캐릭터 코드에서 분리해 ScriptableObject로 관리합니다. 직업 선택 방식을 바꿔도 코드를 갈아엎지 않기 위해서입니다</td><td>설계</td></tr><tr><td class=\"dname\">파티 AI</td><td>직업별 판단: 힐러는 회복, 전사는 시선 끌기, 마법사는 거리 유지</td><td>설계</td></tr><tr><td class=\"dname\">이동</td><td>지상 동료는 NavMesh, 비행 동료는 공중 위치를 직접 계산. 마법사만 비행</td><td>설계</td></tr><tr><td class=\"dname\">전투</td><td>광선과 결계의 공방. 타이밍에 맞춰 막으면 반사</td><td>설계</td></tr><tr><td class=\"dname\">건물 파괴</td><td>미리 조각낸 모델로 교체한 뒤 물리 적용. 파편 수 상한과 재사용</td><td>설계</td></tr><tr><td class=\"dname\">성능 목표</td><td>GTX 1660 SUPER에서 60fps</td><td>목표</td></tr></tbody></table></div>" },
+      { id:"progress", icon:'03', label:"지금까지", html:"<div class=\"dpanel\"><h4>DONE</h4><div class=\"dsteps\"><div class=\"dstep\"><span class=\"n\">01</span><b>기획</b><span>컨셉, 이야기, 직업 구조, 1장 흐름 초안</span></div><div class=\"dstep\"><span class=\"n\">02</span><b>리깅 이식</b><span>텍스처 모델에 기존 뼈대의 가중치를 옮김 (Blender Python)</span></div><div class=\"dstep\"><span class=\"n\">03</span><b>애니메이션 시험</b><span>아리엘 대기·걷기·달리기·점프·구르기·공격·콤보 7종</span></div><div class=\"dstep\"><span class=\"n\">04</span><b>겹침 보정</b><span>팔이 옷에 파묻히는 프레임을 검사해 자동으로 벌림</span></div></div></div><p>위 Blender 작업은 AI(Claude Code)에게 지시하고 렌더 결과를 보며 수정했습니다. 애니메이션은 시험용이며 Unity에 넣기 전입니다.</p>" },
+      { id:"next", icon:'04', label:"다음 단계", html:"<div class=\"dpanel\"><h4>NEXT</h4><div class=\"dsteps\"><div class=\"dstep\"><span class=\"n\">01</span><b>설계 문서 확정</b><span>범위와 시스템 명세</span></div><div class=\"dstep\"><span class=\"n\">02</span><b>전투 프로토타입</b><span>아리엘 1대1: 비행, 광선, 결계</span></div><div class=\"dstep\"><span class=\"n\">03</span><b>파괴 시험</b><span>건물 하나를 부수고 성능 측정</span></div><div class=\"dstep\"><span class=\"n\">04</span><b>파티 AI</b><span>동료 한 명부터 추가</span></div></div></div>" }
+    ]
+  },
   maple: {
     title: 'MAPLE\nSURVIVOR', name: '메이플 서바이버', sub: '1인 개발 · 웨이브 서바이벌 · 2026.04',
     keyArt: 'maple_title', keyArtRatio: '16/9',
