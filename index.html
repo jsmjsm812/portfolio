@@ -1006,18 +1006,18 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background
       </div>
 
       <div class="proj-grid">
-        <button class="proj" type="button" data-cat="solo" data-open="stella">
+        <button class="proj" type="button" data-cat="solo" data-open="ballknight">
           <div class="proj-cover pj-hero pj-hero-clean" style="aspect-ratio:16/9;border-bottom:1px solid var(--line)">
-            <img data-img="stella_cover" alt="스텔라 루미네 컨셉 아트와 로고">
+            <img data-img="ball_knight_title" alt="볼 나이트 키 아트, 구름 위 성을 배경으로 한 핀볼 테이블과 투구를 쓴 공 기사">
             <span class="badge-2d" style="left:14px;top:14px;transform:none">3D</span>
           </div>
           <div class="proj-body">
             <span class="stove-live">개발 진행 중</span>
-            <h4>스텔라 루미네</h4>
-            <p>세상에서 잊힌 마녀 아리엘이 동료를 다시 모으는 JRPG식 3D 파티 액션 RPG입니다. 하늘을 날며 마법을 쓰고, 공격의 여파로 건물이 무너집니다.</p>
-            <span class="proj-role">1인 개발 · PC · 2026.12.05 ~</span>
-            <div class="tagrow"><span>Unity 6</span><span>C#</span><span>Party AI</span><span>Destruction</span><span>Solo</span></div>
-            <div class="proj-facts"><span>전투 프로토타입 구현</span><span>AI · Claude Code</span></div>
+            <h4>볼 나이트</h4>
+            <p>공이 된 용사가 공주를 구하러 가는 3D 로그라이트 핀볼입니다. 라운드를 깰 때마다 보상 3개 중 1개를 고릅니다. 현재는 코어 루프 프로토타입 단계입니다.</p>
+            <span class="proj-role">1인 개발 · PC · 2026.12.09 ~</span>
+            <div class="tagrow"><span>Unity 6</span><span>C#</span><span>URP</span><span>Physics</span><span>Test Framework</span></div>
+            <div class="proj-facts"><span>코어 루프 프로토타입</span><span>AI · Claude Code</span></div>
             <span class="proj-open">자세히 보기 ▸</span>
           </div>
         </button>
@@ -1318,9 +1318,7 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background
 
 <script>
 var GAME_IMG = {
-  stella_cover: "img/stella_cover.webp",
-  stella_key: "img/stella_key.webp",
-  stella_logo: "img/stella_logo.webp",
+  ball_knight_title: "img/ball_knight_title.webp",
   maple_title: "img/maple_title.webp",
   maple_weapon: "img/maple_weapon.webp",
   maple_levelup: "img/maple_levelup.webp",
@@ -1397,18 +1395,18 @@ var GAME_IMG = {
 /* 프로젝트 상세 데이터. 기존 포트폴리오에 적힌 실제 작업 내용만 사용하고,
    실제 코드에 있는지 확인되지 않은 클래스 이름은 지어내지 않는다. */
 var PROJECTS = {
-  stella: {
-    title: 'STELLA\nLUMINE', name: "스텔라 루미네", sub: "1인 개발 · 파티 액션 RPG · 개발 진행 중 (2026.12.05 ~)",
-    keyArt: 'stella_cover', keyArtRatio: '16/9',
-    tagline: "대마녀가 죽은 날, 세상은 아리엘을 잊었다. JRPG식 3D 파티 액션 RPG",
-    intro: "“대마녀가 죽은 날, 세상은 아리엘을 잊었다.” 스텔라 루미네는 PC용 JRPG식 3D 파티 액션 RPG입니다. 잊힌 마녀 아리엘이 낯선 사람이 된 친구들을 다시 만나 파티를 이루고, 마법사는 하늘을 날고 전사와 힐러는 지상에서 싸웁니다. 마법 공격의 여파로 주변 건물이 무너지는 전투가 특징입니다.",
-    spec: [["상태", "개발 진행 중 (1대1 전투 프로토타입 구현)"], ["엔진", "Unity 6 · C# · URP (예정)"], ["플랫폼", "PC (Windows)"], ["장르", "3D 파티 액션 RPG"], ["팀", "1인 개발"]],
+  ballknight: {
+    title: 'BALL\nKNIGHT', name: "볼 나이트", sub: "1인 개발 · 로그라이트 핀볼 · 개발 진행 중 (2026.12.09 ~)",
+    keyArt: 'ball_knight_title', keyArtRatio: '16/9',
+    tagline: "공이 된 용사가 공주를 구하러 간다. 3D 로그라이트 핀볼",
+    intro: "용사가 공으로 변해 공주를 구하러 가는 3D 로그라이트 핀볼입니다. 던전, 바다, 마왕성의 테이블을 차례로 지나며, 공 3개 안에 목표 점수를 넘기고 보상으로 변신 폼과 유물을 고릅니다.",
+    spec: [["상태", "개발 진행 중 (코어 루프 프로토타입)"], ["기간", "2026.12.09 ~"], ["엔진", "Unity 6 · C# · URP"], ["장르", "3D 로그라이트 핀볼"], ["팀", "1인 개발"]],
     sections: [
-      { id:"about", icon:'01', label:"게임 소개", html:"<p style=\"text-align:center\"><img data-img=\"stella_logo\" alt=\"STELLA LUMINE 로고\" style=\"max-width:520px;width:100%;height:auto\"></p><p style=\"text-align:center\"><img data-img=\"stella_key\" alt=\"스텔라 루미네 컨셉 아트, 언덕에서 성을 바라보는 네 명의 마녀\" style=\"width:100%;height:auto\"></p><p><b>장르</b>: JRPG식 3D 파티 액션 RPG. <b>날아다니며 마법을 쓰고 그 여파로 건물이 무너지는</b> 전투가 특징입니다.</p><p>캐릭터 3D 모델과 이름은 팀 프로젝트 위치 크로니클에서 가져왔습니다. 컨셉 아트와 로고는 생성형 AI로 만든 시안입니다.</p>" },
-      { id:"clips", icon:'▶', label:"전투 영상", html:"<div class=\"dgallery dvids\"><figure class=\"dvidf\" style=\"grid-column:1/-1\"><video class=\"dvid\" muted loop playsinline preload=\"none\" data-src=\"video/stella_aerial_v2.mp4\" style=\"aspect-ratio:16 / 9\" aria-label=\"공중에서 관통, 속박, 파동, 유성 스킬을 차례로 쓰는 전투\"></video><figcaption>공중에서 빠르게 이동하며 용과 전투 · 관통(Q) → 속박(E) → 파동(F) → 유성(R). 게임 안에서 직접 녹화했습니다</figcaption></figure></div><p style=\"margin-top:10px;font-size:12.5px;color:var(--text-3)\">스킬을 쓸 때마다 코드로 그린 마법진이 펼쳐지고, 구체 궤적과 충돌 지점에 불꽃·충격 고리·조명이 겹칩니다.</p>" },
-      { id:"system", icon:'02', label:"구현 예정 시스템", html:"<div class=\"dtable-wrap\"><table class=\"dtable fit-t\"><thead><tr><th>시스템</th><th>설계 방향</th><th>상태</th></tr></thead><tbody><tr><td class=\"dname\">직업 데이터</td><td>직업을 캐릭터 코드에서 분리해 ScriptableObject로 관리합니다. 직업 선택 방식을 바꿔도 코드를 갈아엎지 않기 위해서입니다</td><td>설계</td></tr><tr><td class=\"dname\">파티 AI</td><td>직업별 판단: 힐러는 회복, 전사는 시선 끌기, 마법사는 거리 유지</td><td>설계</td></tr><tr><td class=\"dname\">이동</td><td>지상 동료는 NavMesh, 비행 동료는 공중 위치를 직접 계산. 마법사만 비행</td><td>설계</td></tr><tr><td class=\"dname\">전투</td><td>광선과 결계의 공방. 타이밍에 맞춰 막으면 반사</td><td>설계</td></tr><tr><td class=\"dname\">건물 파괴</td><td>미리 조각낸 모델로 교체한 뒤 물리 적용. 파편 수 상한과 재사용</td><td>설계</td></tr><tr><td class=\"dname\">성능 목표</td><td>GTX 1660 SUPER에서 60fps</td><td>목표</td></tr></tbody></table></div>" },
-      { id:"progress", icon:'03', label:"지금까지", html:"<div class=\"dpanel\"><h4>DONE</h4><div class=\"dsteps\"><div class=\"dstep\"><span class=\"n\">01</span><b>기획</b><span>컨셉, 이야기, 직업 구조, 1장 흐름 초안</span></div><div class=\"dstep\"><span class=\"n\">02</span><b>캐릭터 준비</b><span>텍스처 모델에 기존 뼈대 가중치 이식, 대기·걷기·달리기·점프·구르기·공격 애니메이션, 치마·머리 물리 흔들림</span></div><div class=\"dstep\"><span class=\"n\">03</span><b>공중 전투</b><span>자유 비행, 광선 기본 공격, 결계와 반사, 스킬 4종(관통·속박·파동·유성)과 궁극기 게이지</span></div><div class=\"dstep\"><span class=\"n\">04</span><b>시전 연출</b><span>코드로 그린 마법진 두 겹, 궤적 불꽃, 충격 고리, 순간 조명</span></div><div class=\"dstep\"><span class=\"n\">05</span><b>월드와 적</b><span>마을과 모험 지역이 이어진 오픈월드, NPC, 필드 몬스터, 불을 뿜는 용 보스</span></div><div class=\"dstep\"><span class=\"n\">06</span><b>건물 파괴</b><span>공격의 여파로 구조물이 무너지는 처리</span></div><div class=\"dstep\"><span class=\"n\">07</span><b>코어 규칙 테스트</b><span>비행·체력·마나·쿨다운 규칙을 엔진과 분리해 EditMode 테스트 35개로 검증</span></div></div></div><p>Unity 구현은 AI(Claude Code)와 함께 진행하고, 규칙과 연출 방향은 제가 정해 확인합니다. 현재는 1대1 전투 프로토타입 단계이고 파티 시스템은 아직 들어가지 않았습니다.</p>" },
-      { id:"next", icon:'04', label:"다음 단계", html:"<div class=\"dpanel\"><h4>NEXT</h4><div class=\"dsteps\"><div class=\"dstep\"><span class=\"n\">01</span><b>설계 문서 확정</b><span>범위와 시스템 명세</span></div><div class=\"dstep\"><span class=\"n\">02</span><b>파괴 성능 측정</b><span>건물 여러 채를 부수며 GTX 1660 SUPER에서 60fps 확인</span></div><div class=\"dstep\"><span class=\"n\">03</span><b>파티 AI</b><span>동료 한 명부터 추가, 직업별 판단</span></div><div class=\"dstep\"><span class=\"n\">04</span><b>직업 데이터</b><span>ScriptableObject로 분리</span></div></div></div>" }
+      { id:"about", icon:"01", label:"게임 소개", html:"<p style=\"text-align:center\"><img data-img=\"ball_knight_title\" alt=\"볼 나이트 키 아트, 구름 위 성을 배경으로 한 핀볼 테이블과 투구를 쓴 공 기사\" style=\"width:100%;height:auto\"></p><p>용사가 공으로 변해 공주를 구하러 가는 3D 로그라이트 핀볼입니다. 던전, 바다, 마왕성의 테이블을 차례로 지나며, 공 3개 안에 목표 점수를 넘기고 보상으로 변신 폼과 유물을 고릅니다.</p><p>대표 이미지는 생성형 AI로 만든 컨셉 아트이고, 실제 게임 화면은 아닙니다.</p>" },
+      { id:"done", icon:"02", label:"구현한 것", html:"<div class=\"dcards\"><div><b>테이블 조작</b><span>플리퍼 2개, 누른 시간만큼 힘이 실리는 발사대, 공이 갇히면 풀어 주는 처리, 드레인</span></div><div><b>넛지와 틸트</b><span>테이블을 흔들어 공 방향을 바꾸고, 짧은 시간에 여러 번 쓰면 플리퍼가 잠깁니다</span></div><div><b>점수와 콤보</b><span>범퍼와 드롭 타겟. 2초 안에 이어 맞히면 배수가 0.1씩 올라 최대 5배</span></div><div><b>라운드 루프</b><span>공 3개, 목표 점수 달성 시 클리어, 클리어 후 보상 3개 중 1개 선택 (보상 효과는 아직 미구현)</span></div><div><b>타격 피드백</b><span>발광, 크기 튕김, 점수 팝업, 코드로 만든 효과음, 넛지 카메라 흔들림</span></div></div>" },
+      { id:"code", icon:"03", label:"코드 구조", html:"<div class=\"dtable-wrap\"><table class=\"dtable fit-t\"><thead><tr><th>계층</th><th>내용</th><th>검증</th></tr></thead><tbody><tr><td class=\"dname\">규칙</td><td>점수·콤보, 라운드 상태, 클리어 목표(점수 / 보스 체력), 틸트, 보상 추첨을 MonoBehaviour 없는 순수 C# 클래스로 분리</td><td>EditMode 테스트 23개</td></tr><tr><td class=\"dname\">테이블</td><td>플리퍼·범퍼·발사대 같은 얇은 MonoBehaviour. 점수는 인터페이스로 전달</td><td>PlayMode 테스트 17개</td></tr><tr><td class=\"dname\">진행</td><td>RoundController가 규칙, 테이블, HUD, 보상 화면을 연결</td><td>PlayMode 테스트</td></tr></tbody></table></div>" },
+      { id:"fix", icon:"04", label:"고친 문제", html:"<div class=\"dtable-wrap\"><table class=\"dtable fit-t\"><thead><tr><th>문제</th><th>원인과 해결</th></tr></thead><tbody><tr><td class=\"dname\">약하게 쏘면 진행 불가</td><td>공이 발사 레인에 남아도 다시 쏠 수 없었습니다. 레인을 벗어날 때까지 발사대가 공을 붙잡도록 바꿨습니다</td></tr><tr><td class=\"dname\">플리퍼에 올린 공이 튕겨 나감</td><td>갇힘 방지 처리가 일부러 받친 공까지 밀었습니다. 누른 플리퍼 위의 공은 제외했습니다</td></tr><tr><td class=\"dname\">넛지가 안 느껴짐</td><td>공의 속도만 바꾸고 있었습니다. 카메라 흔들림을 더했습니다</td></tr></tbody></table></div>" },
+      { id:"next", icon:"05", label:"다음 단계", html:"<div class=\"dpanel\"><h4>NEXT</h4><div class=\"dsteps\"><div class=\"dstep\"><span class=\"n\">01</span><b>변신 폼과 유물</b><span>보상 선택에 실제 효과 연결</span></div><div class=\"dstep\"><span class=\"n\">02</span><b>던전 스테이지</b><span>보스 해골 기사와 월드맵을 묶어 한 판 완성</span></div><div class=\"dstep\"><span class=\"n\">03</span><b>스테이지 추가</b><span>바다, 마왕성</span></div><div class=\"dstep\"><span class=\"n\">04</span><b>빌드 배포</b><span>연출·사운드 정리 후 배포</span></div></div></div>" }
     ]
   },
   maple: {
@@ -2351,7 +2349,7 @@ PROJECTS.reborn.facts = {
   window.addEventListener('load', function () { ST.refresh(); });
 })();
 </script>
-<!-- ══ 스텔라 루미네 캐릭터 상호작용 (시안) ══ -->
+<!-- ══ 아리엘 캐릭터 상호작용 (시안) ══ -->
 <style>
 
 /* 하단 도트 걷기 */
@@ -2360,8 +2358,8 @@ PROJECTS.reborn.facts = {
 .sl-walk{position:absolute;left:0;bottom:-6px;width:72px;height:100px;background:url(img/ariel_dot_walk.png) 0 0/576px 100px no-repeat;image-rendering:pixelated;transform:scaleX(var(--face,1));filter:drop-shadow(0 2px 4px rgba(0,0,0,.7))}
 @media (max-width:640px){.sl-walk{width:36px;height:50px;background-size:288px 50px}}
 
-/* 상세 창: 스텔라 루미네 밤하늘 */
-.overlay{--primary:#e8c77e;--accent:#a9c6ff;--line:rgba(214,182,112,.26);--panel:rgba(16,24,58,.88);--panel-2:rgba(22,31,70,.92);--card-radius:12px;background:linear-gradient(rgba(5,8,26,.72),rgba(5,8,26,.88)),url(img/stella_key.webp) center/cover!important}
+/* 상세 창: 밤하늘 */
+.overlay{--primary:#e8c77e;--accent:#a9c6ff;--line:rgba(214,182,112,.26);--panel:rgba(16,24,58,.88);--panel-2:rgba(22,31,70,.92);--card-radius:12px;background:linear-gradient(rgba(5,8,26,.72),rgba(5,8,26,.88)),url(img/ball_knight_title.webp) center/cover!important}
 .project-detail{width:min(1720px,100%)!important;background:rgba(9,14,40,.92)!important;border-color:rgba(214,182,112,.45)!important;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .detail-menu{background:linear-gradient(180deg,#111a45,#0a1030)!important;border-right-color:rgba(214,182,112,.28)!important}
 .detail-menu button[aria-current="true"]{background:rgba(232,199,126,.14)!important}
@@ -2379,8 +2377,8 @@ PROJECTS.reborn.facts = {
 .overlay .detail-content .dclip.tall .dclip-box{max-width:min(520px,100%)}
 .overlay .dvidf figcaption{font-size:13.5px}
 
-/* 배경: 스텔라 루미네의 밤하늘 */
-#stage{background:linear-gradient(180deg,rgba(7,11,34,.55),rgba(7,11,34,.82) 60%,rgba(5,8,24,.95)),url(img/stella_key.webp) center top/cover no-repeat!important}
+/* 배경: 볼 나이트 키 아트와 밤하늘 */
+#stage{background:linear-gradient(180deg,rgba(7,11,34,.55),rgba(7,11,34,.82) 60%,rgba(5,8,24,.95)),url(img/ball_knight_title.webp) center top/cover no-repeat!important}
 #stage>*{display:none!important}
 #stage::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff6d8,transparent),radial-gradient(1px 1px at 140px 90px,#cfe0ff,transparent),radial-gradient(1.5px 1.5px at 230px 190px,#fff,transparent),radial-gradient(1px 1px at 90px 220px,#ffe6b0,transparent);background-size:260px 260px;animation:sl-twinkle 4s ease-in-out infinite alternate}
 @keyframes sl-twinkle{from{opacity:.25}to{opacity:.75}}
