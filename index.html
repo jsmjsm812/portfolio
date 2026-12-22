@@ -1085,7 +1085,7 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background
           </div>
           <div class="proj-body">
             <h4>라스트 글래디에이터</h4>
-            <p>2인 팀 프로젝트입니다. 팀장을 맡아 15개 상태의 적 AI와 0.2초 패링 판정 창, 스킬과 스테이지의 데이터 분리를 구현했습니다.</p>
+            <p>2인 팀 프로젝트입니다. 팀장을 맡아 15개 상태의 적 AI와 0.4초 패링 판정 창, 스킬과 스테이지의 데이터 분리를 구현했습니다.</p>
             <span class="proj-role">2인 팀 · 팀장 · 2026.05.28 ~ 06.26</span>
             <div class="tagrow"><span>Unity 6</span><span>C#</span><span>FSM</span><span>Team</span></div>
             <div class="proj-facts"><span>▶ 플레이 영상</span><span>AI · Claude Code</span></div>
@@ -1156,7 +1156,7 @@ code { font-family: ui-monospace, Menlo, monospace; font-size: .88em; background
         <div class="mini">
           <div class="icon-sq">01</div>
           <b>재미부터 정의한다</b>
-          <span>패링의 0.2초, 합성이 터지는 순간. 재미의 단위를 먼저 정하고 코드를 짭니다.</span>
+          <span>패링의 0.4초, 합성이 터지는 순간. 재미의 단위를 먼저 정하고 코드를 짭니다.</span>
         </div>
         <div class="mini">
           <div class="icon-sq">02</div>
@@ -1557,7 +1557,7 @@ var PROJECTS = {
         '<div class="dsplit">' +
         '<div><h5>내가 담당</h5><ul>' +
         '<li><b>게임 기획</b>: 컨셉, 전투 규칙, 스테이지 밸런싱</li>' +
-        '<li><b>클라이언트 프로그래밍</b>: 적 AI(15개 상태 FSM), 패링 0.2초 판정</li>' +
+        '<li><b>클라이언트 프로그래밍</b>: 적 AI(15개 상태 FSM), 패링 0.4초 판정</li>' +
         '<li><b>팀장</b>: 4주 마일스톤과 스코프 결정</li></ul></div>' +
         '<div><h5>파트너 담당</h5><ul>' +
         '<li>GitHub Issue 단위로 나눠 맡은 나머지 작업 (세부 내역은 저장소의 이슈·커밋 기록에서 확인할 수 있습니다)</li></ul></div></div>' +
@@ -1566,7 +1566,7 @@ var PROJECTS = {
         '<p style="font-size:13.5px;color:var(--text-3);margin-bottom:4px">Player · Enemy 전투를 전담했고, 저장 · 화면 · 연출까지 클라이언트 전반을 직접 구현했습니다.</p>' +
         '<div class="dpanel"><h4>PLAYER COMBAT</h4><div class="dcards">' +
         '<div><b>캐릭터 컨트롤러</b><span>이동 · 회피(구르기) · 콤보 공격 · 가드 등 소울라이크 조작 전반</span></div>' +
-        '<div><b>Parry System</b><span>0.2초 판정 윈도우 → 적 2.5초 스태거 + 3m 넉백 카운터 사이클</span></div>' +
+        '<div><b>Parry System</b><span>0.4초 판정 윈도우 → 적 3초 스태거 + 1~2m 넉백 카운터 사이클</span></div>' +
         '<div><b>SkillData SO 파이프라인</b><span>5종 스킬 타입(Melee / Projectile / Beam / Buff / Defense) 통합 데이터 구조, 2-Phase Cast, 쿨다운 · 캐스팅 락아웃</span></div>' +
         '<div><b>Potion · Lock-On</b><span>1키 HP · 2키 MP 포션(음용 중 타 액션 차단), Tab 키 락온 타겟팅</span></div>' +
         '<div><b>Player Stats</b><span>HP / MP / 스태미나 관리, 가드 시 50% 피해 감소, 피격 · 사망 애니메이션 연동</span></div></div></div>' +
@@ -1603,9 +1603,9 @@ var PROJECTS = {
         '<span class="on">Attack ×3</span><span class="on">Block</span><span class="on">Parried</span>' +
         '<span>Hit</span><span>Stun</span><span>Retreat</span><span>Death</span></div></div>' },
       { id:'core', icon:'04', label:'핵심 구현', html:
-        '<div class="dcode-wrap"><div class="dcode-file"><b>EnemyAI.cs</b> · 패링 판정 (0.2s 윈도우 · 실제 발췌 · 직접 작성)</div>' +
+        '<div class="dcode-wrap"><div class="dcode-file"><b>EnemyAI.cs</b> · 적의 패링 판정 (0.2~0.3s 윈도우 · 실제 발췌 · 직접 작성)</div>' +
         '<pre class="dcode">public bool TryParryPlayerAttack()\n{\n    if (!isParrying) return false;\n\n    isParrying = false;\n    anim.SetTrigger("Parry");\n    <span class="cm">// (효과음 재생, 로그 출력 생략)</span>\n\n    if (playerCombat != null)\n    {\n        playerCombat.OnParriedByEnemy(transform.position);   <span class="cm">// 플레이어 넉백 + 경직</span>\n    }\n    else if (playerStats != null)\n    {\n        playerStats.ApplyHitStun(parryStunDuration);\n    }\n\n    Invoke(nameof(PerformCounterAttack), <span class="hl">0.3f</span>);   <span class="cm">// 반격</span>\n    return true;\n}</pre></div>' +
-        '<div class="dwhy"><b>왜 이렇게 했는가</b>판정 창을 0.1초 이하로 좁히면 유저가 성공을 반복하기 어려워 좌절하고, 0.3초 이상으로 넓히면 실수로도 성공해 긴장감이 사라집니다. 소울 시리즈의 판정 창(0.16~0.24초)을 참고해 <b>"연습하면 손에 잡히는" 0.2초</b>로 결정했습니다.</div>' +
+        '<div class="dwhy"><b>왜 이렇게 했는가</b>플레이어의 판정 창이 너무 좁으면 성공을 반복하기 어려워 좌절하고, 너무 넓으면 실수로도 성공해 긴장감이 사라집니다. 그 사이에서 <b>"연습하면 손에 잡히는" 0.4초</b>로 결정했습니다.</div>' +
         '<div class="dcode-wrap" style="margin-top:18px"><div class="dcode-file"><b>EnemyStageData.asset</b> · 새 적 = 새 파일 하나</div>' +
         '<pre class="dcode">EnemyStageData.asset  (인스펙터에서 조합)\n├── 기본 정보     : name · stageLevel · prefab\n├── 스탯          : HP · attackDamage · moveSpeed\n├── 행동 bool 6종 : canGuard · canRoll · canCombo\n│                  canParry · canStrafe · canRush\n├── HP 페이즈 3   : threshold · speedMul · aggression\n├── 패링 파라미터 : parryChance · parryWindow · stun\n└── 스킬 SO 3슬롯 : SkillData × 3\n\n  → EnemyAI.Setup(data) 한 줄로 새 적 완성 (총 40+ 필드)</pre></div>' +
         '<div class="dwhy"><b>왜 이렇게 했는가</b>코드로 짜면 밸런싱마다 재빌드가 필요하고, JSON으로 빼면 인스펙터 지원이 없습니다. ScriptableObject는 <b>인스펙터 즉시 편집 + 프리팹처럼 참조 + 컴파일 안전</b> 세 가지가 다 되는 유일한 선택지였습니다.</div>' },
@@ -1879,7 +1879,7 @@ PROJECTS.kingdom.facts = {
 };
 PROJECTS.gladiator.facts = {
   verify: '<a href="https://youtu.be/g3t2Uxi8HEQ" target="_blank" rel="noopener">플레이 영상(YouTube) ↗</a> · ' + inSite('gladiator') + '',
-  role: '팀장 · 기획(컨셉, 전투 규칙, 스테이지 밸런싱) · 클라이언트(Player·Enemy 전투 전담: 패링 0.2초 판정, 15-state FSM 적 AI, 스킬 데이터 구조)',
+  role: '팀장 · 기획(컨셉, 전투 규칙, 스테이지 밸런싱) · 클라이언트(Player·Enemy 전투 전담: 패링 0.4초 판정, 15-state FSM 적 AI, 스킬 데이터 구조)',
   notmine: '파트너가 GitHub Issue 단위로 나눠 맡은 나머지 작업 (2인 팀)',
   tools: 'Unity 6 · C# · ScriptableObject · FSM · Cinemachine · Animator Controller · JSON · Plastic SCM',
   ai: '<b>Claude Code</b> 사용. 저장소에는 공동 작성 표기를 남기지 않아 커밋 수로는 확인되지 않습니다.'
