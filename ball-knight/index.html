@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>볼 나이트</title>
+<link rel="icon" href="ball.png">
+<style>
+@font-face { font-family: Galmuri; src: url(font.ttf); font-display: block }
+* { box-sizing: border-box; margin: 0 }
+html, body { height: 100%; overflow: hidden; background: #221018; color: #fbebcc; font: 22px/1.5 Galmuri, sans-serif; touch-action: none; -webkit-user-select: none; user-select: none }
+#game { position: fixed; inset: 0; margin: auto; width: 100%; height: 100%; max-height: 75vw; display: block; outline: none; background: #000 }
+#gate { position: fixed; inset: 0; background: url(sky.png) 50% 60% / cover no-repeat; image-rendering: pixelated; transition: opacity .7s; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding-bottom: 150px; text-align: center }
+#gate.gone { opacity: 0; pointer-events: none }
+#gate img.logo { width: min(620px, 78vw); max-height: 42vh; object-fit: contain; image-rendering: pixelated }
+#start { font: inherit; font-size: 28px; color: #fff4d8; background: #7a2438; border: 4px solid #2a0f1e; box-shadow: inset 0 0 0 4px #c8553f; padding: 14px 44px; cursor: pointer }
+#start:hover { background: #953049 }
+#start:active { transform: translateY(3px) }
+#start:focus-visible { outline: 4px solid #fff4d8; outline-offset: 4px }
+#say { min-height: 1.5em; padding: 2px 16px; background: #221018d9 }
+#say:empty { visibility: hidden }
+#road { position: absolute; left: 0; right: 0; bottom: 0; height: 148px; background: url(ground.png) 0 100% / auto 148px repeat-x; image-rendering: pixelated }
+#ball { position: absolute; bottom: 70px; left: 0; width: 170px; height: 170px; background: url(ball.png) 0 0 / 100% 100%; image-rendering: pixelated; transform-origin: 62.3% 62.3%; will-change: transform }
+@media (max-height: 520px) { #gate { padding-bottom: 80px; gap: 14px } #road { height: 74px; background-size: auto 74px } #ball { width: 85px; height: 85px; bottom: 35px } #start { font-size: 20px; padding: 8px 28px } }
+</style>
+</head>
+<body>
+<canvas id="game" tabindex="-1"></canvas>
+<div id="gate">
+  <img class="logo" src="logo.png" alt="볼 나이트">
+  <button id="start">시작하기</button>
+  <div id="say" role="status">소리가 나는 게임입니다</div>
+  <div id="road"><div id="ball"></div></div>
+</div>
+<script src="Build/Web.loader.js"></script>
+<script>
+const $ = id => document.getElementById(id), ball = $("ball");
+let shown = 0, aim = 0;
+function roll() {
+  shown += (aim - shown) * 0.08;
+  const size = ball.offsetWidth, x = -size * 0.1 + (innerWidth - size) * shown, radius = size * 0.295;
+  ball.style.transform = `translateX(${x}px) rotate(${(x / radius) * 57.3 + size * 0.1 / radius * 57.3}deg)`;
+  if (!$("gate").classList.contains("gone")) requestAnimationFrame(roll);
+}
+roll();
+// It loads after the press: browsers allow sound only then, and nobody downloads the game unasked.
+$("start").onclick = () => {
+  $("start").style.visibility = "hidden"; $("say").textContent = "불러오는 중 0%";
+  createUnityInstance($("game"), {
+    dataUrl: "Build/Web.data.unityweb", frameworkUrl: "Build/Web.framework.js.unityweb", codeUrl: "Build/Web.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets", companyName: "DefaultCompany", productName: "Ball Knight", productVersion: "0.1.0",
+    devicePixelRatio: Math.min(devicePixelRatio, 2),
+    showBanner: (text, type) => { console[type === "error" ? "error" : "warn"](text); if (type === "error") $("say").textContent = "게임을 띄우지 못했습니다. 새로고침해 주세요."; }
+  }, p => { aim = p; $("say").textContent = `불러오는 중 ${Math.round(p * 100)}%`; })
+    .then(game => { window.game = game; $("gate").classList.add("gone"); $("game").focus(); })
+    .catch(e => { console.error(e); $("say").textContent = "이 브라우저에서는 게임을 띄우지 못했습니다. 최신 크롬이나 엣지로 열어 주세요."; });
+};
+</script>
+</body>
+</html>
