@@ -43,16 +43,37 @@ function roll() {
   if (!$("gate").classList.contains("gone")) requestAnimationFrame(roll);
 }
 roll();
+// An iPad calls itself a Mac; the game reads this to know it is on a touch device.
+if (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1) Object.defineProperty(navigator, "appVersion", { value: navigator.appVersion + " iPad" });
+const touch = /Mobile|Android|iP(ad|hone)/.test(navigator.appVersion);
+const set = name => { // phones unpack a PC's textures into memory, so they get a data file of their own (WebBuild.cs)
+  const gl = document.createElement("canvas").getContext("webgl2");
+  return "Build/" + (gl && gl.getExtension("WEBGL_compressed_texture_astc") && (touch || !gl.getExtension("WEBGL_compressed_texture_s3tc")) ? name.replace(/^Web/, "Phone") : name);
+};
+// Too slow for five seconds: fewer pixels, step by step.
+function keepUp(game) {
+  let frames = 0, since = performance.now();
+  requestAnimationFrame(function count(now) {
+    frames++;
+    if (now - since > 5000) {
+      if (now - since < 6000 && frames / (now - since) < 0.045 && game.Module.devicePixelRatio > 0.8) game.Module.devicePixelRatio -= 0.25;
+      frames = 0; since = now;
+    }
+    requestAnimationFrame(count);
+  });
+}
 // It loads after the press: browsers allow sound only then, and nobody downloads the game unasked.
-$("start").onclick = () => {
+$("start").onclick = async () => {
   $("start").style.visibility = "hidden"; $("say").textContent = "불러오는 중 0%";
+  // numbers and words that change without a new build (Live.cs); without the file the game keeps its own
+  window.liveJson = await fetch("live.json?" + Date.now(), { cache: "no-store", signal: AbortSignal.timeout(5000) }).then(r => r.ok ? r.text() : "").catch(() => "");
   createUnityInstance($("game"), {
-    dataUrl: "Build/Web.data.unityweb", frameworkUrl: "Build/Web.framework.js.unityweb", codeUrl: "Build/Web.wasm.unityweb",
+    dataUrl: set("Web.data.unityweb"), frameworkUrl: "Build/Web.framework.js.unityweb", codeUrl: "Build/Web.wasm.unityweb",
     streamingAssetsUrl: "StreamingAssets", companyName: "DefaultCompany", productName: "Ball Knight", productVersion: "0.1.0",
-    devicePixelRatio: Math.min(devicePixelRatio, 2),
+    devicePixelRatio: Math.min(devicePixelRatio, touch ? 1.5 : 2),
     showBanner: (text, type) => { console[type === "error" ? "error" : "warn"](text); if (type === "error") $("say").textContent = "게임을 띄우지 못했습니다. 새로고침해 주세요."; }
   }, p => { aim = p; $("say").textContent = `불러오는 중 ${Math.round(p * 100)}%`; })
-    .then(game => { window.game = game; $("gate").classList.add("gone"); $("game").focus(); })
+    .then(game => { window.game = game; if (touch) keepUp(game); $("gate").classList.add("gone"); $("game").focus(); })
     .catch(e => { console.error(e); $("say").textContent = "이 브라우저에서는 게임을 띄우지 못했습니다. 최신 크롬이나 엣지로 열어 주세요."; });
 };
 </script>

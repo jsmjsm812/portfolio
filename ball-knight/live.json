@@ -1,0 +1,19 @@
+{
+  "안내": "이 파일의 숫자와 문구는 다시 빌드하지 않아도 새로고침하면 게임에 반영됩니다. 문구는 words에 {\"from\": \"지금 문구\", \"to\": \"새 문구\"}를 넣습니다. 잘못 쓴 값은 무시되고 원래 값이 쓰입니다.",
+  "practiceTargets": [40000, 50000, 50000, 50000, 70000, 70000, 90000, 90000, 90000, 110000, 120000, 120000, 120000, 120000, 120000, 150000, 170000, 170000],
+  "journeyTargets": [40000, 50000, 60000, 110000, 150000, 170000, 220000, 450000, 550000],
+  "comboStep": 0.05,
+  "comboCap": 3,
+  "comboSeconds": 2,
+  "bossHealth": 20,
+  "balls": 3,
+  "ballSaveSeconds": 12,
+  "winSeconds": 3,
+  "bumperTimes": 1,
+  "targetTimes": 1,
+  "monsterTimes": 1,
+  "allTimes": 1,
+  "missionTimes": 1,
+  "shake": 1,
+  "words": []
+}
