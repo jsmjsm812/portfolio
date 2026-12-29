@@ -768,6 +768,13 @@ a.stove-live:hover { background: rgba(94, 227, 138, .22); }
 .aic-lead b { color: var(--text); }
 .aic-label { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--text-3); margin-bottom: 8px; }
 .aic-chips { margin: 0 0 14px; }
+.snote { font-size: 13px; color: var(--muted); line-height: 1.75; margin: 10px 0; }
+.snote b { color: var(--text); }
+.specbtn { display: block; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--gold); border-radius: var(--card-radius); background: rgba(255,198,61,.07); padding: 16px 18px; color: inherit; font: inherit; }
+.specbtn:hover { background: rgba(255,198,61,.14); }
+.specbtn b { display: block; font-size: 15px; margin-bottom: 5px; color: var(--text); }
+.specbtn span { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+.specbtn i { font-style: normal; color: var(--gold); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; }
 .linkbtn { font: inherit; color: var(--primary); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .dfacts { margin: 22px 0 0; border: 1px solid var(--line); border-radius: var(--card-radius); background: #0c1526; overflow: hidden; }
 .dfacts h4 { margin: 0; padding: 10px 14px; font-family: var(--pixel); font-size: 10.5px; color: var(--accent); border-bottom: 1px solid var(--line); background: var(--panel-2); }
@@ -1780,7 +1787,7 @@ var PROJECTS = {
       { id:'balance', icon:'02', label:'설계와 밸런스', html:
         '<p>합성은 같은 카드 3장이면 항상 다음 등급이 나오게 하고, 운은 소환 한 번에만 두었습니다. 환생 조건은 낮췄지만 포인트가 최고층의 제곱에 비례해서, 낮은 층에서 연달아 환생하기보다 멀리 가는 쪽이 이득입니다.</p>' +
         '<p>숫자는 실제 규칙(<code>GameState</code>)으로 8시간을 자동 플레이하는 시뮬레이터로 맞췄습니다.</p>' +
-        '<div class="dcards"><div><b>2시간 51분</b><span>막히면 환생하는 플레이로 50층 클리어</span></div><div><b>65층</b><span>같은 플레이로 8시간</span></div><div><b>5층</b><span>환생만 바로 반복하면 막히는 층</span></div></div>' },
+        '<div class="dcards"><div><b>3시간 4분</b><span>막히면 환생하는 플레이로 50층 클리어</span></div><div><b>64층</b><span>같은 플레이로 8시간</span></div><div><b>5층</b><span>환생만 바로 반복하면 막히는 층</span></div></div>' },
       { id:'tech', icon:'03', label:'구조와 검증', html:
         '<div class="dcards">' +
         '<div><b>GameState</b><span>모든 규칙을 MonoBehaviour 없는 클래스 한 곳에. 테스트와 시뮬레이터가 바로 돌림</span></div>' +
@@ -1803,6 +1810,13 @@ var PROJECTS = {
     ]
   }
 };
+/*DOC-BEGIN*/
+[["reborn", "loop", "docs/reborn_plan.pdf", "docs", "기획서 · 밸런스 시트", "<a class=\"specbtn\" style=\"text-decoration:none\" href=\"docs/reborn_plan.pdf\" target=\"_blank\" rel=\"noopener\"><i>GAME DESIGN DOC<\/i><b>환생했더니 무기였습니다 게임 기획서 보기<\/b><span>PDF 12쪽. 코어 루프, 사냥과 보스, 환생, 무기와 카드, 방치 보상, 화면, 예외 처리, 8시간 시뮬레이션 검증 ▸<\/span><\/a><p class=\"snote\">실제 게임의 코드와 데이터에서 읽은 값으로 썼습니다. <a class=\"linkbtn\" href=\"docs/reborn_plan.docx\" download=\"환생했더니_무기였습니다_기획서.docx\">Word 파일 받기 ▾<\/a><\/p><div style=\"height:12px\"><\/div><a class=\"specbtn\" style=\"text-decoration:none\" href=\"sheets/reborn_balance.xlsx\" download=\"환생했더니_무기였습니다_밸런스시트.xlsx\"><i>EXCEL<\/i><b>환생했더니 무기였습니다 밸런스 시트 내려받기<\/b><span>탭: 기준값 · 층별성장 · 무기강화 · 환생포인트 · 영구강화 · 소환 · 무기 · 시뮬레이션<br>수식 1,491개가 살아 있어 기준값을 바꾸면 표가 다시 계산됩니다 ▾<\/span><\/a>"], ["mawang", "about", "docs/mawang_plan.pdf", "docs", "기획서 · 밸런스 시트", "<a class=\"specbtn\" style=\"text-decoration:none\" href=\"docs/mawang_plan.pdf\" target=\"_blank\" rel=\"noopener\"><i>GAME DESIGN DOC<\/i><b>용사 때문에 레벨업 게임 기획서 보기<\/b><span>PDF 13쪽. 제가 맡은 마왕 성장 시스템과 밸런스 중심. 재화와 레벨, 스킬 19종, 특성, 증강, 시너지, 출시 라운드 표, 예외 처리, 조정 기록 ▸<\/span><\/a><p class=\"snote\">실제 게임의 코드와 데이터에서 읽은 값으로 썼습니다. <a class=\"linkbtn\" href=\"docs/mawang_plan.docx\" download=\"용사_때문에_레벨업_기획서.docx\">Word 파일 받기 ▾<\/a><\/p><div style=\"height:12px\"><\/div><a class=\"specbtn\" style=\"text-decoration:none\" href=\"sheets/mawang_balance.xlsx\" download=\"용사_때문에_레벨업_밸런스시트.xlsx\"><i>EXCEL<\/i><b>용사 때문에 레벨업 밸런스 시트 내려받기<\/b><span>탭: 기준값 · 유닛스탯 · 라운드표 · 처치시간 · 수정이력 · 테스트루프비교<br>수식 442개가 살아 있어 기준값을 바꾸면 표가 다시 계산됩니다 ▾<\/span><\/a>"], ["kingdom", "about", "docs/kingdom_plan.pdf", "docs", "기획서 · 밸런스 시트", "<a class=\"specbtn\" style=\"text-decoration:none\" href=\"docs/kingdom_plan.pdf\" target=\"_blank\" rel=\"noopener\"><i>GAME DESIGN DOC<\/i><b>작은 왕국 게임 기획서 보기<\/b><span>PDF 9쪽. 설계 결정과 이유, 준비 시간과 합성, 전투 규칙, 수호자와 침입자, 웨이브 표, 화면, 예외 처리, 조정 기록 ▸<\/span><\/a><p class=\"snote\">실제 게임의 코드와 데이터에서 읽은 값으로 썼습니다. <a class=\"linkbtn\" href=\"docs/kingdom_plan.docx\" download=\"작은_왕국_기획서.docx\">Word 파일 받기 ▾<\/a><\/p><div style=\"height:12px\"><\/div><a class=\"specbtn\" style=\"text-decoration:none\" href=\"sheets/kingdom_balance.xlsx\" download=\"작은_왕국_밸런스시트.xlsx\"><i>EXCEL<\/i><b>작은 왕국 밸런스 시트 내려받기<\/b><span>탭: 기준값 · 수호자 · 합성효율 · 침입자 · 구역 · 웨이브<br>수식 135개가 살아 있어 기준값을 바꾸면 표가 다시 계산됩니다 ▾<\/span><\/a>"], ["gladiator", "about", "docs/gladiator_plan.pdf", "docs", "기획서 · 밸런스 시트", "<a class=\"specbtn\" style=\"text-decoration:none\" href=\"docs/gladiator_plan.pdf\" target=\"_blank\" rel=\"noopener\"><i>GAME DESIGN DOC<\/i><b>라스트 글래디에이터 게임 기획서 보기<\/b><span>PDF 10쪽. 범위 결정, 조작, 가드와 패링, 적 AI 행동 순서, 적 6명 데이터, 보상, 화면, 예외 처리 ▸<\/span><\/a><p class=\"snote\">실제 게임의 코드와 데이터에서 읽은 값으로 썼습니다. <a class=\"linkbtn\" href=\"docs/gladiator_plan.docx\" download=\"라스트_글래디에이터_기획서.docx\">Word 파일 받기 ▾<\/a><\/p><div style=\"height:12px\"><\/div><a class=\"specbtn\" style=\"text-decoration:none\" href=\"sheets/gladiator_balance.xlsx\" download=\"라스트_글래디에이터_밸런스시트.xlsx\"><i>EXCEL<\/i><b>라스트 글래디에이터 밸런스 시트 내려받기<\/b><span>탭: 기준값 · 적스탯 · 타격수 · 페이즈 · 플레이어스킬 · 스태미나 · 보상<br>수식 115개가 살아 있어 기준값을 바꾸면 표가 다시 계산됩니다 ▾<\/span><\/a>"], ["chronicle", "about", "docs/chronicle_plan.pdf", "docs", "기획서 · 밸런스 시트", "<a class=\"specbtn\" style=\"text-decoration:none\" href=\"docs/chronicle_plan.pdf\" target=\"_blank\" rel=\"noopener\"><i>GAME DESIGN DOC<\/i><b>위치 크로니클 게임 기획서 보기<\/b><span>PDF 9쪽. 핵심 루프, 농사, 낚시, 연금술, 전투 규칙 설계, 상태이상, 스킬 티어, 예외 처리 ▸<\/span><\/a><p class=\"snote\">실제 게임의 코드와 데이터에서 읽은 값으로 썼습니다. <a class=\"linkbtn\" href=\"docs/chronicle_plan.docx\" download=\"위치_크로니클_기획서.docx\">Word 파일 받기 ▾<\/a><\/p><div style=\"height:12px\"><\/div><a class=\"specbtn\" style=\"text-decoration:none\" href=\"sheets/chronicle_balance.xlsx\" download=\"위치_크로니클_밸런스시트.xlsx\"><i>EXCEL<\/i><b>위치 크로니클 밸런스 시트 내려받기<\/b><span>탭: 기준값 · 농사 · 밭해제 · 낚시 · 스킬 · 티어비교<br>수식 162개가 살아 있어 기준값을 바꾸면 표가 다시 계산됩니다 ▾<\/span><\/a>"], ["maple", "about", "docs/maple_plan.pdf", "docs", "기획서 · 밸런스 시트", "<a class=\"specbtn\" style=\"text-decoration:none\" href=\"docs/maple_plan.pdf\" target=\"_blank\" rel=\"noopener\"><i>GAME DESIGN DOC<\/i><b>메이플 서바이버 게임 기획서 보기<\/b><span>PDF 8쪽. 코어 루프, 레벨업 능력치, 무기 10종과 상점, 20웨이브 표, 적, 화면, 예외 처리 ▸<\/span><\/a><p class=\"snote\">실제 게임의 코드와 데이터에서 읽은 값으로 썼습니다. <a class=\"linkbtn\" href=\"docs/maple_plan.docx\" download=\"메이플_서바이버_기획서.docx\">Word 파일 받기 ▾<\/a><\/p><div style=\"height:12px\"><\/div><a class=\"specbtn\" style=\"text-decoration:none\" href=\"sheets/maple_balance.xlsx\" download=\"메이플_서바이버_밸런스시트.xlsx\"><i>EXCEL<\/i><b>메이플 서바이버 밸런스 시트 내려받기<\/b><span>탭: 기준값 · 무기 · 상점 · 웨이브 · 적 · 성장<br>수식 220개가 살아 있어 기준값을 바꾸면 표가 다시 계산됩니다 ▾<\/span><\/a>"], ["ballknight", "about", "https://jsmjsm812.github.io/portfolio-planner/ball-knight-plan/", "docs", "기획서 · 밸런스 시트", "<a class=\"specbtn\" style=\"text-decoration:none\" href=\"https://jsmjsm812.github.io/portfolio-planner/ball-knight-plan/\" target=\"_blank\" rel=\"noopener\"><i>GAME DESIGN DOC<\/i><b>볼 나이트 게임 기획서 보기<\/b><span>장르 선택, 조작과 점수 규칙, 월드와 보스, 화면, 데이터를 담은 웹 기획서 34쪽입니다 ▸<\/span><\/a><div style=\"height:12px\"><\/div><a class=\"specbtn\" style=\"text-decoration:none\" href=\"sheets/ballknight_balance.xlsx\" download=\"볼_나이트_밸런스시트.xlsx\"><i>EXCEL<\/i><b>볼 나이트 밸런스 시트 내려받기<\/b><span>탭: 기준값 · 점수 · 목표점수 · 미션 · 보스 · 보상 · 별해금<br>수식 233개가 살아 있어 기준값을 바꾸면 표가 다시 계산됩니다 ▾<\/span><\/a>"]].forEach(function (d) {
+  var p = PROJECTS[d[0]], i = p.sections.findIndex(function (x) { return x.id === d[1]; });
+  p.doc = d[2];
+  p.sections.splice(i + 1, 0, { id: d[3], icon: '▤', label: d[4], html: d[5] });
+});
+/*DOC-END*/
 
 
 
@@ -2040,7 +2054,7 @@ PROJECTS.reborn.facts = {
       '</div>' +
       '<div class="detail-hero-body">' +
       '<p class="d">' + esc(p.intro) + '</p>' +
-      (p.play ? '<div class="hero-cta" style="margin:16px 0 20px"><a class="pill pill-solid" href="' + p.play + '" target="_blank" rel="noopener">브라우저에서 플레이하기 ▸</a>' + (p.doc ? '<a class="pill" href="' + p.doc + '" target="_blank" rel="noopener">게임 기획서 보기 ▸</a>' : '') + '</div>' : '') +
+      (p.play || p.doc ? '<div class="hero-cta" style="margin:16px 0 20px">' + (p.play ? '<a class="pill pill-solid" href="' + p.play + '" target="_blank" rel="noopener">브라우저에서 플레이하기 ▸</a>' : '') + (p.doc ? '<a class="pill" href="' + p.doc + '" target="_blank" rel="noopener">게임 기획서 보기 ▸</a>' : '') + '</div>' : '') +
       '<dl class="dspec">' + p.spec.map(function (s) {
         // youtu.be / github.com 값은 클릭 가능한 링크로. 채용 담당자가 주소를
         // 복사해서 붙여넣게 만들면 대부분 그냥 안 본다.
